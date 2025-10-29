@@ -1,0 +1,494 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+:root{
+  --bg: #0f172a;
+  --card: #0b1220;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --brand: #38bdf8;
+  --brand-2: #a78bfa;
+  --ring: rgba(56, 189, 248, 0.45);
+  --ring-size: 10px;
+  --ring-speed: 8s;
+  --ring-colors: #38bdf8, #a78bfa, #22d3ee, #38bdf8;
+  --avatar-size: 160px;
+}
+
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(167,139,250,.25), transparent 60%),
+    radial-gradient(1000px 500px at -10% 0%, rgba(56,189,248,.25), transparent 55%),
+    var(--bg);
+}
+
+.container{ width: min(1200px, 92%); margin-inline: auto; }
+
+.site-header{ padding: 32px 0 12px; text-align: center; }
+.site-header h1{ margin: 0; font-size: clamp(1.6rem, 2.5vw, 2.2rem); color: #fff; }
+
+.card{
+  background: linear-gradient(180deg, rgba(17,24,39,.55), rgba(2,6,23,.65)), var(--card);
+  border: 1px solid rgba(148,163,184,.18);
+  border-radius: 20px;
+  padding: 28px;
+  margin: 18px 0;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,0.03) inset;
+}
+
+.about, .hobbies { text-align: center; }
+h2{ margin: 10px 0 8px; font-size: clamp(1.2rem, 2.2vw, 1.6rem); color: #fff; }
+p{ color: var(--text); font-size: 1rem; }
+
+.avatar-wrap{
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: calc(var(--avatar-size) + 2*var(--ring-size));
+  height: calc(var(--avatar-size) + 2*var(--ring-size));
+  margin: 0 auto 8px;
+}
+.avatar{
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.3);
+  box-shadow: 0 12px 30px rgba(0,0,0,.45);
+  position: relative;
+  z-index: 1;
+}
+.avatar-wrap::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--ring-colors));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-size)), #000 calc(100% - var(--ring-size)));
+          mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-size)), #000 calc(100% - var(--ring-size)));
+  animation: spin var(--ring-speed) linear infinite;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,.35));
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce){ .avatar-wrap::before{ animation: none; } }
+
+.name{
+  background: linear-gradient(90deg, #60a5fa, #a78bfa, #38bdf8, #60a5fa);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: moveGradient 6s ease-in-out infinite;
+}
+@keyframes moveGradient{
+  0%   { background-position:   0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position:   0% 50%; }
+}
+@media (prefers-reduced-motion: reduce){ .name{ animation: none; } }
+
+.subtitle{
+  margin-top: -2px; margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.hobby-card{
+  background: linear-gradient(180deg, rgba(17,24,39,.55), rgba(2,6,23,.65)), var(--card);
+  border: 1px solid rgba(148,163,184,.18);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,0.03) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hobby-media{
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35);
+  transition: transform .25s ease;
+}
+.hobby-card:hover .hobby-media{
+  transform: scale(1.01);
+}
+
+.hobby-title{
+  color: #fff;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+.hobby-desc{
+  color: var(--text);
+}
+.hobby-link{
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148,163,184,.22);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+}
+.hobby-link:hover{
+  transform: translateY(-2px);
+  background-color: rgba(255,255,255,0.06);
+  border-color: rgba(148,163,184,.35);
+}
+
+.site-footer{ text-align: center; color: var(--muted); font-size: .9rem; padding: 24px 0 40px; }
+
+.footer-social{
+  display:flex; justify-content:center; align-items:center;
+  gap:28px; margin-bottom:12px;
+}
+.footer-social a{
+  font-size:44px; line-height:1; color:#7a8aa3;
+  transition: color .2s ease, transform .15s ease, filter .15s ease;
+}
+.footer-social a:hover,
+.footer-social a:focus-visible{
+  transform: translateY(-2px) scale(1.05);
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,.35));
+}
+.footer-social a.instagram:hover,
+.footer-social a.instagram:focus-visible{ color:#E4405F; }
+.footer-social a.linkedin:hover,
+.footer-social a.linkedin:focus-visible{  color:#0A66C2; }
+.footer-social a.github:hover,
+.footer-social a.github:focus-visible{    color:#ffffff; }
+
+.footer-card{
+  background: linear-gradient(180deg, rgba(17,24,39,.55), rgba(2,6,23,.65)), var(--card);
+  border: 1px solid rgba(148,163,184,.18);
+  border-radius: 20px;
+  padding: 28px 0 36px;
+  margin-top: 28px;
+  width: min(1200px, 92%);
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--text);
+}
+
+.navbar-glass{
+  background: linear-gradient(180deg, rgba(17,24,39,.55), rgba(2,6,23,.65)), var(--card);
+  border: 1px solid rgba(148,163,184,.18);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,0.03) inset;
+}
+.navbar-glass .navbar-brand,
+.navbar-glass .nav-link{ color: var(--text); }
+.navbar-glass .nav-link.active,
+.navbar-glass .nav-link:hover{ color: var(--brand); }
+
+.navbar-nav{ list-style: none; margin: 0; padding-left: 0; }
+.navbar-nav .nav-link{ text-decoration: none; }
+
+.footer-social a{
+  color:#7a8aa3;
+  transition: color .2s ease, transform .15s ease, filter .15s ease;
+}
+.footer-social a:hover,
+.footer-social a:focus-visible{
+  transform: translateY(-2px) scale(1.05);
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,.35));
+}
+
+.footer-social a.instagram:hover,
+.footer-social a.instagram:focus-visible,
+.footer-social a.instagram:hover i,
+.footer-social a.instagram:focus-visible i{
+  color:#E4405F;
+}
+
+.footer-social a.linkedin:hover,
+.footer-social a.linkedin:focus-visible,
+.footer-social a.linkedin:hover i,
+.footer-social a.linkedin:focus-visible i{
+  color:#0A66C2;
+}
+
+.footer-social a.github:hover,
+.footer-social a.github:focus-visible,
+.footer-social a.github:hover i,
+.footer-social a.github:focus-visible i{
+  color:#ffffff;
+}
+
+.site-header h1,
+h2:not(.name) {
+  color: var(--text);
+}
+
+.light-mode .site-header h1 {
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .18);
+}
+
+/* --- Colors utk animasi background (dark default) --- */
+:root{
+  --particle-dot: #4b6bce;                    /* titik */
+  --particle-line: rgba(148,163,184,.28);     /* garis */
+}
+
+/* Light mode override: lebih lembut supaya tidak “ngejreng” */
+.light-mode{
+  --particle-dot: #64748b;
+  --particle-line: rgba(100,116,139,.28);
+}
+
+/* Kanvas animasi di belakang konten */
+#bg-constellation{
+  position: fixed;
+  inset: 0;
+  z-index: 0;               /* di bawah konten, di atas background body */
+  pointer-events: none;     /* tidak mengganggu klik/scroll */
+}
+
+/* Pastikan konten berada di atas kanvas */
+.navbar, .site-header, main, .site-footer{
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Light Mode – Aesthetic Polish ===== */
+
+/* 1) Latar lebih “airy” dengan gradasi halus */
+.light-mode body{
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(99,102,241,.18), transparent 60%),
+    radial-gradient(1000px 500px at -10% 0%, rgba(56,189,248,.14), transparent 55%),
+    linear-gradient(180deg, #f7f8fc 0%, #eef2f7 40%, #fafbff 100%);
+}
+
+/* 2) Glass cards & navbar lebih rapi dan lembut */
+.light-mode .navbar-glass,
+.light-mode .card,
+.light-mode .footer-card{
+  background:
+    linear-gradient(180deg, rgba(15,23,42,.04), rgba(2,6,23,.02)),
+    var(--card);
+  border-color: rgba(2,6,23,.06);
+  backdrop-filter: blur(8px) saturate(120%);
+  box-shadow:
+    0 12px 24px rgba(15, 23, 42, .08),
+    0 1px 0 rgba(255,255,255,.8) inset;
+}
+.light-mode .card{ border-radius: 22px; }
+.light-mode .footer-card{ border-radius: 22px; }
+
+/* 3) Judul lebih kontras + aksen garis gradasi */
+.light-mode .site-header h1{
+  color: var(--text);
+  text-shadow: 0 1px 0 rgba(255,255,255,.6), 0 2px 6px rgba(15,23,42,.08);
+}
+.site-header h1::after{
+  content:"";
+  display:block;
+  width:76px;
+  height:4px;
+  margin:10px auto 0;
+  background: linear-gradient(90deg,#6366f1,#22d3ee,#60a5fa);
+  border-radius:999px;
+  opacity:.85;
+}
+
+/* 4) Kartu hobi sedikit lebih terang */
+.light-mode .hobby-card{
+  background:
+    linear-gradient(180deg, rgba(148,163,184,.12), rgba(2,6,23,.02)),
+    var(--card);
+  border-color: rgba(2,6,23,.06);
+}
+
+/* 5) Particles: tepi memudar + lebih ringan di light mode */
+#bg-constellation{
+  -webkit-mask-image: radial-gradient(150% 120% at 50% 20%, #000 60%, rgba(0,0,0,0) 100%);
+          mask-image: radial-gradient(150% 120% at 50% 20%, #000 60%, rgba(0,0,0,0) 100%);
+}
+.light-mode #bg-constellation{ opacity:.6; }
+
+/* ==== Fix hamburger icon di Light Mode ==== */
+.light-mode .navbar-glass .navbar-toggler {
+  border-color: rgba(15,23,42,.25);
+  background-color: rgba(2,6,23,.04);
+  outline: none;
+}
+
+.light-mode .navbar-glass .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(15,23,42,.15);
+}
+
+/* Ganti SVG default jadi garis gelap agar kontras di light mode */
+.light-mode .navbar-glass .navbar-toggler-icon{
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(15,23,42,0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 0 rgba(255,255,255,.6)); /* sedikit timbul */
+}
+
+/* ===== Modern Modal (match theme) ===== */
+#alertModal .modal-dialog{
+  max-width: 560px;
+  transition: transform .22s ease, opacity .22s ease;
+  transform: translateY(8px) scale(.98);
+}
+#alertModal.show .modal-dialog{ transform: none; }
+
+#alertModal .modal-content{
+  position: relative;
+  border-radius: 20px;
+  color: var(--text);
+  background:
+    linear-gradient(180deg, rgba(17,24,39,.55), rgba(2,6,23,.65)),
+    var(--card);
+  border: 1px solid rgba(148,163,184,.18);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.03) inset;
+  overflow: hidden;
+  border-top: 3px solid transparent;              /* aksen gradient tipis */
+  border-image: linear-gradient(90deg,#60a5fa,#a78bfa,#38bdf8) 1;
+}
+
+.light-mode #alertModal .modal-content{
+  background:
+    linear-gradient(180deg, rgba(15,23,42,.04), rgba(2,6,23,.02)),
+    var(--card);
+  border: 1px solid rgba(2,6,23,.06);
+  box-shadow: 0 12px 24px rgba(15,23,42,.08), 0 1px 0 rgba(255,255,255,.8) inset;
+}
+
+#alertModal .modal-header,
+#alertModal .modal-footer{
+  border: 0;
+}
+
+#alertModal .modal-title{
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+#alertModal .modal-title::after{
+  content:"";
+  display:block;
+  width:56px; height:3px; margin:8px 0 0;
+  background: linear-gradient(90deg,#6366f1,#22d3ee,#60a5fa);
+  border-radius: 999px;
+  opacity:.9;
+}
+
+
+#alertModal .btn-primary:hover{
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+#alertModal .btn-close{ opacity:.8; }
+#alertModal .btn-close:hover{ opacity:1; }
+
+/* close icon kontras di dark mode */
+body:not(.light-mode) #alertModal .btn-close{
+  filter: invert(1) grayscale(100%);
+}
+
+/* backdrop lebih soft */
+.modal-backdrop.show{ opacity:.35; }
+.light-mode .modal-backdrop.show{ opacity:.25; }
+/* ===== Modal edges: clean (no colored border) ===== */
+
+/* Hapus gradient border & ring apapun di dark mode */
+body:not(.light-mode) #alertModal .modal-content{
+  border-radius: 20px;
+  border: 1px solid rgba(148,163,184,.16) !important; /* netral */
+  border-top: 1px solid rgba(148,163,184,.16) !important;
+  border-image: none !important;   /* matikan gradient border */
+  outline: none !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45); /* soft shadow seperti kartu */
+}
+
+/* Light mode tetap clean & netral (sekadar menegaskan) */
+.light-mode #alertModal .modal-content{
+  border: 1px solid rgba(2,6,23,.08) !important;
+  border-image: none !important;
+  outline: none !important;
+}
+
+/* Pastikan tidak ada outline yang muncul saat fokus */
+#alertModal .modal-content:focus,
+#alertModal .modal-dialog:focus{
+  outline: none !important;
+}
+
+/* ===== Modern Modal – shared style untuk alert & confirm ===== */
+#alertModal .modal-dialog,
+#confirmModal .modal-dialog{
+  max-width: 560px;
+  transition: transform .22s ease, opacity .22s ease;
+  transform: translateY(8px) scale(.98);
+}
+#alertModal.show .modal-dialog,
+#confirmModal.show .modal-dialog{ transform: none; }
+
+#alertModal .modal-content,
+#confirmModal .modal-content{
+  position: relative;
+  border-radius: 20px;
+  color: var(--text);
+  background:
+    linear-gradient(180deg, rgba(17,24,39,.55), rgba(2,6,23,.65)),
+    var(--card);
+  border: 1px solid rgba(148,163,184,.18);
+  border-image: none;            /* NO colored edges */
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.03) inset;
+  overflow: hidden;
+}
+
+.light-mode #alertModal .modal-content,
+.light-mode #confirmModal .modal-content{
+  background:
+    linear-gradient(180deg, rgba(15,23,42,.04), rgba(2,6,23,.02)),
+    var(--card);
+  border: 1px solid rgba(2,6,23,.08);
+  box-shadow: 0 12px 24px rgba(15,23,42,.08), 0 1px 0 rgba(255,255,255,.8) inset;
+}
+
+#alertModal .modal-header, #alertModal .modal-footer,
+#confirmModal .modal-header, #confirmModal .modal-footer{ border: 0; }
+
+#alertModal .modal-title, #confirmModal .modal-title{
+  font-weight: 800; letter-spacing: .2px;
+}
+#alertModal .modal-title::after, #confirmModal .modal-title::after{
+  content:""; display:block; width:56px; height:3px; margin:8px 0 0;
+  background: linear-gradient(90deg,#6366f1,#22d3ee,#60a5fa);
+  border-radius: 999px; opacity:.9;
+}
+
+#alertModal .btn-primary, #confirmModal .btn-primary{
+  border-radius: 12px; border: 1px solid transparent;
+  background-image: linear-gradient(90deg,#6366f1,#22d3ee,#60a5fa);
+  box-shadow: 0 6px 16px rgba(0,0,0,.25);
+}
+#alertModal .btn-primary:hover, #confirmModal .btn-primary:hover{
+  filter: brightness(1.05); transform: translateY(-1px);
+}
+
+#confirmModal .btn-outline-secondary{ border-radius:12px; }
+
+/* Close icon kontras di dark mode */
+body:not(.light-mode) #alertModal .btn-close,
+body:not(.light-mode) #confirmModal .btn-close{ filter: invert(1) grayscale(100%); }
+
+/* Backdrop soft */
+.modal-backdrop.show{ opacity:.35; }
+.light-mode .modal-backdrop.show{ opacity:.25; }
+
+/* Pastikan tepi modal tetap clean (tanpa warna) di dark mode */
+body:not(.light-mode) #alertModal .modal-content,
+body:not(.light-mode) #confirmModal .modal-content{
+  border-image: none !important;
+  outline: none !important;
+}
